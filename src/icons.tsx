@@ -43,38 +43,49 @@ const Fill: React.FC<{ p: number; delay?: number; children: React.ReactNode }> =
   return <g opacity={t}>{children}</g>;
 };
 
+/** A small dinosaur: body, tail, neck, head and two legs. */
+const DinoShape: React.FC<{
+  x?: number;
+  y?: number;
+  s?: number;
+  opacity?: number;
+  color?: string;
+}> = ({ x = 0, y = 0, s = 1, opacity = 1, color = INK }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={opacity}>
+    <ellipse cx={0} cy={0} rx={34} ry={22} fill={color} />
+    <path d="M-30 -6 q -28 -12 -46 -2" stroke={color} strokeWidth={7} fill="none" strokeLinecap="round" />
+    <path d="M20 -16 q 16 -30 8 -46" stroke={color} strokeWidth={7} fill="none" strokeLinecap="round" />
+    <circle cx={32} cy={-64} r={13} fill={color} />
+    <path d="M-12 20 l-4 26 M14 20 l4 26" stroke={color} strokeWidth={7} fill="none" strokeLinecap="round" />
+  </g>
+);
+
 export const ICONS: Record<IconName, (p: number) => React.ReactNode> = {
-  egg: (p) => (
+  teeth: (p) => (
     <>
+      <Stroke d="M60 140 Q 60 330 200 330 Q 340 330 340 140" p={p} w={11} />
       <Stroke
-        d="M200 70 C 275 70 330 175 330 250 C 330 320 272 355 200 355 C 128 355 70 320 70 250 C 70 175 125 70 200 70 Z"
+        d="M95 160 l20 52 l22 -52 l22 52 l22 -52 l22 52 l22 -52 l22 52 l22 -52 l22 52 l20 -52"
         p={p}
-        w={10}
+        delay={0.25}
+        w={9}
       />
-      <Stroke d="M140 220 C 165 250 235 250 260 220" p={p} delay={0.4} w={8} />
-    </>
-  ),
-
-  crack: (p) => (
-    <>
-      <Stroke
-        d="M200 70 C 275 70 330 175 330 250 C 330 320 272 355 200 355 C 128 355 70 320 70 250 C 70 175 125 70 200 70 Z"
-        p={p}
-        w={10}
-      />
-      <Stroke d="M200 70 L176 130 L212 156 L180 214 L214 240 L186 300" p={p} delay={0.35} w={8} />
-    </>
-  ),
-
-  drumstick: (p) => (
-    <>
-      <Fill p={p} delay={0.25}>
-        <ellipse cx={248} cy={132} rx={86} ry={70} transform="rotate(-20 248 132)" fill={INK} />
+      <Fill p={p} delay={0.55}>
+        <circle cx={150} cy={104} r={13} fill={INK} />
+        <circle cx={250} cy={104} r={13} fill={INK} />
       </Fill>
-      <Stroke d="M196 186 L118 288" p={p} w={26} />
+    </>
+  ),
+
+  window: (p) => (
+    <>
+      <Stroke d="M70 60 H330 V340 H70 Z" p={p} w={11} />
+      <Stroke d="M200 60 V340" p={p} delay={0.15} w={8} />
+      <Stroke d="M70 200 H330" p={p} delay={0.22} w={8} />
       <Fill p={p} delay={0.45}>
-        <circle cx={104} cy={306} r={20} fill={INK} />
-        <circle cx={132} cy={322} r={20} fill={INK} />
+        <ellipse cx={252} cy={276} rx={44} ry={32} fill={INK} />
+        <path d="M292 266 L330 276 L292 286 Z" fill={INK} />
+        <circle cx={234} cy={266} r={7} fill={PAPER} />
       </Fill>
     </>
   ),
@@ -103,6 +114,74 @@ export const ICONS: Record<IconName, (p: number) => React.ReactNode> = {
     </>
   ),
 
+  book: (p) => (
+    <>
+      <Stroke d="M200 110 C 160 78 100 74 60 88 L60 300 C 100 288 160 292 200 322" p={p} w={9} />
+      <Stroke d="M200 110 C 240 78 300 74 340 88 L340 300 C 300 288 240 292 200 322" p={p} delay={0.12} w={9} />
+      <Stroke d="M200 110 L200 322" p={p} delay={0.22} w={9} />
+      <Stroke d="M92 140 L168 156 M92 190 L168 206 M92 240 L168 256" p={p} delay={0.4} w={6} />
+      <Stroke d="M232 156 L308 140 M232 206 L308 190 M232 256 L308 240" p={p} delay={0.5} w={6} />
+    </>
+  ),
+
+  strata: (p) => (
+    <>
+      <Stroke d="M30 108 C 110 88 290 128 370 106" p={p} w={9} />
+      <Stroke d="M30 156 C 110 136 290 176 370 154" p={p} delay={0.1} w={9} />
+      <Stroke d="M30 182 C 110 162 290 202 370 180" p={p} delay={0.16} w={18} color={ACCENT} />
+      <Stroke d="M30 228 C 110 208 290 248 370 226" p={p} delay={0.22} w={9} />
+      <Stroke d="M30 300 C 110 280 290 320 370 298" p={p} delay={0.3} w={9} />
+    </>
+  ),
+
+  element: (p) => (
+    <>
+      <Stroke d="M110 78 H290 V322 H110 Z" p={p} w={10} />
+      <Fill p={p} delay={0.35}>
+        <text x={200} y={132} textAnchor="middle" fontFamily={FONT} fontSize={30} fontWeight={700} fill={ACCENT}>
+          77
+        </text>
+        <text x={200} y={228} textAnchor="middle" fontFamily={FONT} fontSize={104} fontWeight={800} fill={INK}>
+          Ir
+        </text>
+        <text x={200} y={284} textAnchor="middle" fontFamily={FONT} fontSize={24} fontWeight={700} fill={INK} opacity={0.55}>
+          IRIDIUM
+        </text>
+      </Fill>
+    </>
+  ),
+
+  silhouettes: (p) => {
+    const gone = (delay: number) => interpolate(p, [delay, delay + 0.3], [0.9, 0], clamp);
+    const stays = interpolate(p, [0.5, 0.85], [0, 1], clamp);
+    return (
+      <>
+        <DinoShape x={110} y={140} s={0.6} opacity={gone(0.25)} />
+        <DinoShape x={272} y={152} s={0.52} opacity={gone(0.35)} />
+        <DinoShape x={186} y={224} s={0.46} opacity={gone(0.45)} />
+        <DinoShape x={200} y={330} s={0.34} opacity={stays} color={ACCENT} />
+      </>
+    );
+  },
+
+  crater: (p) => (
+    <>
+      <Stroke d="M200 80 a 120 120 0 1 1 -1 0" p={p} w={10} />
+      <Stroke d="M200 140 a 60 60 0 1 1 -1 0" p={p} delay={0.2} w={9} />
+      <Stroke d="M200 190 a 10 10 0 1 1 -1 0" p={p} delay={0.35} w={9} />
+      <Stroke d="M200 80 L200 22 M200 320 L200 378 M320 200 L378 200 M80 200 L22 200" p={p} delay={0.5} w={7} />
+    </>
+  ),
+
+  map: (p) => (
+    <>
+      <Stroke d="M50 70 H350 V330 H50 Z" p={p} w={9} />
+      <Stroke d="M50 156 H350 M50 242 H350 M156 70 V330 M244 70 V330" p={p} delay={0.18} w={5} />
+      <Stroke d="M170 152 a 70 70 0 1 1 -1 0" p={p} delay={0.42} w={9} color={ACCENT} />
+      <Stroke d="M238 218 L292 272 M238 272 L292 218" p={p} delay={0.55} w={9} color={ACCENT} />
+    </>
+  ),
+
   bird: (p) => (
     <>
       <Fill p={p} delay={0.15}>
@@ -117,22 +196,6 @@ export const ICONS: Record<IconName, (p: number) => React.ReactNode> = {
     </>
   ),
 
-  teeth: (p) => (
-    <>
-      <Stroke d="M60 140 Q 60 330 200 330 Q 340 330 340 140" p={p} w={11} />
-      <Stroke
-        d="M95 160 l20 52 l22 -52 l22 52 l22 -52 l22 52 l22 -52 l22 52 l22 -52 l22 52 l20 -52"
-        p={p}
-        delay={0.25}
-        w={9}
-      />
-      <Fill p={p} delay={0.55}>
-        <circle cx={150} cy={104} r={13} fill={INK} />
-        <circle cx={250} cy={104} r={13} fill={INK} />
-      </Fill>
-    </>
-  ),
-
   feather: (p) => (
     <>
       <Stroke d="M200 342 L200 56" p={p} w={9} />
@@ -142,81 +205,61 @@ export const ICONS: Record<IconName, (p: number) => React.ReactNode> = {
     </>
   ),
 
-  foot: (p) => (
+  egg: (p) => (
     <>
-      <Stroke d="M200 70 L200 220" p={p} w={14} />
-      <Stroke d="M200 220 L124 328" p={p} delay={0.12} w={13} />
-      <Stroke d="M200 220 L200 340" p={p} delay={0.22} w={13} />
-      <Stroke d="M200 220 L276 328" p={p} delay={0.32} w={13} />
-      <Stroke d="M124 328 L106 354 M200 340 L200 366 M276 328 L294 354" p={p} delay={0.45} w={10} />
-      <Stroke d="M172 120 L186 150 M228 120 L214 150 M200 174 L200 200" p={p} delay={0.55} w={6} />
-    </>
-  ),
-
-  cassowary: (p) => (
-    <>
-      <Fill p={p} delay={0.2}>
-        <ellipse cx={200} cy={240} rx={100} ry={86} fill={INK} />
-      </Fill>
-      <Stroke d="M170 168 C 176 108 190 70 214 54" p={p} w={24} />
-      <Fill p={p} delay={0.35}>
-        <circle cx={222} cy={48} r={30} fill={INK} />
-      </Fill>
-      <Stroke d="M250 44 L316 58 L250 74" p={p} delay={0.45} w={9} />
-      <Stroke d="M196 28 l14 -24 M220 20 l10 -26 M244 24 l18 -22" p={p} delay={0.55} w={9} />
-      <Stroke d="M176 320 L176 366 M228 320 L228 366" p={p} delay={0.62} w={11} />
-    </>
-  ),
-
-  ostrich: (p) => (
-    <>
-      <Fill p={p} delay={0.2}>
-        <ellipse cx={186} cy={236} rx={96} ry={74} fill={INK} />
-      </Fill>
-      <Stroke d="M238 196 C 274 146 286 104 292 70" p={p} delay={0.3} w={18} />
-      <Fill p={p} delay={0.4}>
-        <circle cx={296} cy={54} r={22} fill={INK} />
-      </Fill>
-      <Stroke d="M316 52 L358 64 L316 76" p={p} delay={0.5} w={8} />
-      <Stroke d="M156 300 L136 370 M200 300 L210 370" p={p} delay={0.56} w={10} />
-      <Stroke d="M16 186 L96 186 M16 236 L86 236 M36 286 L106 286" p={p} delay={0.7} w={8} />
-    </>
-  ),
-
-  wishbone: (p) => (
-    <>
-      <Stroke d="M112 92 C 112 242 200 282 200 352" p={p} w={15} />
-      <Stroke d="M288 92 C 288 242 200 282 200 352" p={p} delay={0.15} w={15} />
-      <Fill p={p} delay={0.5}>
-        <circle cx={112} cy={88} r={19} fill={INK} />
-        <circle cx={288} cy={88} r={19} fill={INK} />
-      </Fill>
-    </>
-  ),
-
-  dna: (p) => (
-    <>
-      <Stroke d="M132 62 C 252 142 132 242 252 342" p={p} w={11} />
-      <Stroke d="M268 62 C 148 142 268 242 148 342" p={p} delay={0.15} w={11} />
       <Stroke
-        d="M158 122 L246 122 M132 182 L272 182 M148 242 L252 242 M158 302 L246 302"
+        d="M200 70 C 275 70 330 175 330 250 C 330 320 272 355 200 355 C 128 355 70 320 70 250 C 70 175 125 70 200 70 Z"
         p={p}
-        delay={0.4}
-        w={7}
+        w={10}
       />
+      <Stroke d="M200 70 L176 130 L212 156 L180 214 L214 240 L186 300" p={p} delay={0.35} w={8} />
     </>
   ),
 
-  window: (p) => (
+  runner: (p) => (
     <>
-      <Stroke d="M70 60 H330 V340 H70 Z" p={p} w={11} />
-      <Stroke d="M200 60 V340" p={p} delay={0.15} w={8} />
-      <Stroke d="M70 200 H330" p={p} delay={0.22} w={8} />
-      <Fill p={p} delay={0.45}>
-        <ellipse cx={252} cy={276} rx={44} ry={32} fill={INK} />
-        <path d="M292 266 L330 276 L292 286 Z" fill={INK} />
-        <circle cx={234} cy={266} r={7} fill={PAPER} />
+      <DinoShape x={214} y={230} s={0.82} opacity={interpolate(p, [0, 0.25], [0, 1], clamp)} />
+      <Stroke d="M40 176 L112 176 M40 226 L96 226 M40 276 L112 276" p={p} delay={0.4} w={8} />
+      <Stroke d="M300 140 q 24 -20 48 0 M312 108 q 24 -20 48 0" p={p} delay={0.5} w={7} color={ACCENT} />
+    </>
+  ),
+
+  bone: (p) => (
+    <>
+      <Stroke d="M152 124 L248 276" p={p} w={26} />
+      <Fill p={p} delay={0.3}>
+        <circle cx={140} cy={108} r={26} fill={INK} />
+        <circle cx={170} cy={134} r={26} fill={INK} />
+        <circle cx={260} cy={292} r={26} fill={INK} />
+        <circle cx={230} cy={266} r={26} fill={INK} />
       </Fill>
+    </>
+  ),
+
+  chicken: (p) => (
+    <>
+      <Fill p={p} delay={0.15}>
+        <ellipse cx={200} cy={222} rx={94} ry={78} fill={INK} />
+        <path d="M290 206 L350 220 L290 236 Z" fill={INK} />
+      </Fill>
+      <Stroke d="M168 130 q 14 -34 30 0 q 14 -34 30 0 q 14 -34 30 0" p={p} delay={0.4} w={10} color={ACCENT} />
+      <Fill p={p} delay={0.5}>
+        <circle cx={252} cy={196} r={11} fill={PAPER} />
+      </Fill>
+      <Stroke d="M176 296 L176 342 M224 296 L224 342" p={p} delay={0.6} w={10} />
+      <Stroke d="M176 342 L150 358 M176 342 L200 358 M224 342 L200 358 M224 342 L250 358" p={p} delay={0.7} w={7} />
+    </>
+  ),
+
+  seed: (p) => (
+    <>
+      <Fill p={p} delay={0.2}>
+        <ellipse cx={150} cy={192} rx={30} ry={22} transform="rotate(-25 150 192)" fill={INK} />
+        <ellipse cx={228} cy={162} rx={28} ry={20} transform="rotate(18 228 162)" fill={INK} />
+        <ellipse cx={202} cy={254} rx={32} ry={23} transform="rotate(-8 202 254)" fill={INK} />
+        <ellipse cx={288} cy={238} rx={24} ry={18} transform="rotate(30 288 238)" fill={INK} />
+      </Fill>
+      <Stroke d="M60 322 C 120 300 300 300 350 320" p={p} delay={0.45} w={8} />
     </>
   ),
 

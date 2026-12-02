@@ -7,3 +7,4 @@ out/
 
 # Fetched at render time from Drive; the voice is not committed.
 public/voiceover.mp3
+public/whoosh.wav

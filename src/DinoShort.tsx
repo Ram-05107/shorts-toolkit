@@ -35,25 +35,28 @@ const SceneView: React.FC<{ scene: Scene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
 
-  const drawWindow = Math.max(18, Math.min(54, Math.round(durationInFrames * 0.45)));
+  // One ~3 second shot: the icon draws in over the first half, then holds.
+  const drawWindow = Math.max(10, Math.min(30, Math.round(durationInFrames * 0.5)));
   const p = interpolate(frame, [0, drawWindow], [0, 1], clamp);
-  const kicker = interpolate(frame, [0, 7], [0, 1], clamp);
+  const kicker = interpolate(frame, [0, 5], [0, 1], clamp);
+  const punch = interpolate(frame, [0, 4], [0.96, 1], clamp);
 
   return (
     <AbsoluteFill>
       <div
         style={{
           position: "absolute",
-          top: 196,
+          top: 186,
           left: 0,
           right: 0,
           textAlign: "center",
           opacity: kicker,
           fontFamily: FONT,
-          fontSize: 34,
+          fontSize: 32,
           fontWeight: 700,
-          letterSpacing: 9,
+          letterSpacing: 8,
           color: ACCENT,
+          padding: "0 60px",
         }}
       >
         {scene.kicker}
@@ -62,13 +65,14 @@ const SceneView: React.FC<{ scene: Scene }> = ({ scene }) => {
       <div
         style={{
           position: "absolute",
-          top: 300,
+          top: 290,
           left: 0,
           right: 0,
           height: 780,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          transform: `scale(${punch})`,
         }}
       >
         <Icon name={scene.icon} p={p} />
@@ -83,10 +87,10 @@ const CaptionView: React.FC<{ caption: Caption }> = ({ caption }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
 
-  const enter = interpolate(frame, [0, 4], [0, 1], clamp);
-  const leave = interpolate(frame, [durationInFrames - 5, durationInFrames - 1], [1, 0], clamp);
+  const enter = interpolate(frame, [0, 3], [0, 1], clamp);
+  const leave = interpolate(frame, [durationInFrames - 4, durationInFrames - 1], [1, 0], clamp);
   const opacity = Math.min(enter, leave);
-  const lift = interpolate(enter, [0, 1], [22, 0]);
+  const lift = interpolate(enter, [0, 1], [18, 0]);
 
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 250 }}>
@@ -95,7 +99,7 @@ const CaptionView: React.FC<{ caption: Caption }> = ({ caption }) => {
           opacity,
           transform: `translateY(${lift}px)`,
           maxWidth: 940,
-          padding: "26px 42px",
+          padding: "24px 42px",
           borderRadius: 20,
           backgroundColor: INK,
           color: PAPER,
@@ -119,6 +123,19 @@ export const DinoShort: React.FC = () => {
       <Backdrop />
 
       {TIMELINE.hasAudio ? <Audio src={staticFile("voiceover.mp3")} /> : null}
+
+      {/* A whoosh on every cut, so the loop changes land. */}
+      {TIMELINE.hasAudio
+        ? TIMELINE.scenes.slice(1).map((scene, i) => (
+            <Sequence
+              key={`whoosh-${i}`}
+              from={Math.max(0, scene.startFrame - 5)}
+              durationInFrames={20}
+            >
+              <Audio src={staticFile("whoosh.wav")} volume={0.45} />
+            </Sequence>
+          ))
+        : null}
 
       {TIMELINE.scenes.map((scene, i) => (
         <Sequence

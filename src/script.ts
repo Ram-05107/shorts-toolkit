@@ -10,53 +10,75 @@ type Timings = { duration: number; words: SpokenWord[] };
 
 const TIMINGS = rawTimings as unknown as Timings;
 
-// The narration, verbatim. Captions and scene anchors are both derived from
+// The narration, verbatim. Captions and shot anchors are both derived from
 // this string, so editing it here re-times the whole film.
 export const NARRATION = [
-  "Dinosaurus itu belum punah!",
-  "Kamu tahu nggak? Dinosaurus sebenarnya nggak punah.",
-  "Mereka masih hidup, dan mungkin kamu makan salah satunya tadi pagi.",
-  "66 juta tahun lalu, meteor besar menghantam bumi dan memusnahkan sekitar 75% kehidupan.",
-  "Tapi satu kelompok dinosaurus berhasil selamat.",
-  "Dan keturunan mereka ada di sekitarmu sekarang.",
-  "Jawabannya: burung.",
-  "Secara ilmiah, burung adalah dinosaurus teropoda, kelompok yang sama dengan T-Rex dan Velociraptor.",
-  "Jadi bukan sekadar kerabat jauh, burung itu benar-benar dinosaurus yang masih hidup.",
-  "Ada lebih dari 10.000 spesies dinosaurus yang masih terbang di langit hari ini.",
-  "Buktinya?",
-  "Pertama, tulang garpu pada ayam sama dengan tulang selangka yang menyatu pada dinosaurus teropoda.",
-  "Kedua, fosil dinosaurus berbulu ditemukan di Tiongkok, banyak di antaranya punya bulu seperti burung.",
-  "Ketiga, lihat kaki ayam: bersisik, bercakar, dan jalannya mirip teropoda.",
-  "Mau yang paling mirip dinosaurus? Lihat kasuari, yang juga hidup di Papua, Indonesia.",
-  "Tingginya bisa sampai 1,8 meter, cakarnya tajam, dan dijuluki burung paling berbahaya di dunia.",
-  "Lalu ada burung unta yang larinya bisa 70 km/jam, mirip dinosaurus pelari cepat.",
-  "Dan fakta paling gila: para peneliti pernah mengekstrak protein dari fosil T-Rex, dan hasilnya paling mirip dengan ayam.",
-  "Ya, kerabat hidup terdekat T-Rex, secara molekuler, adalah ayam.",
-  "Jadi lain kali lihat burung hinggap di jendelamu, ingat: itu dinosaurus.",
-  "Follow untuk fakta sains seru lainnya, dan komen: menurutmu burung apa yang paling mirip dinosaurus?",
+  "Gue kasih tau satu hal: dinosaurus itu ga musnah semua.",
+  "Satu di antaranya mungkin lagi nangkring di depan rumah lu.",
+  "Tapi buat ngerti ini, kita harus mulai dari hari paling sial di sejarah bumi.",
+  "66 juta tahun lalu, asteroid segede gunung nabrak bumi.",
+  "Tapi ilmuwan baru ngeh tahun 1980.",
+  "Dua orang, bapak dan anak, Luis dan Walter Alvarez, nemu lapisan tanah tipis yang penuh iridium, logam yang langka di bumi tapi banyak di asteroid.",
+  "Masalahnya, ga ada yang percaya.",
+  "Soalnya kawahnya ga ketemu.",
+  "Nah, plot twist-nya: kawahnya sebenernya udah kecatat dari tahun 70-an.",
+  "Perusahaan minyak lagi survei di Yucatán dan nemu struktur bundar raksasa di bawah tanah.",
+  "Baru awal 90-an semua nyambung: itu kawah Chicxulub, lebarnya sekitar 180 kilometer.",
+  "Dampaknya bikin sekitar tiga perempat spesies hilang.",
+  "Tapi perhatiin kata-kata gue.",
+  "Yang musnah itu dinosaurus NON-burung.",
+  "Terus siapa yang lolos?",
+  "Petunjuknya udah ketemu dari tahun 1861.",
+  "Di Jerman, orang nemu fosil Archaeopteryx.",
+  "Setengah reptil, setengah burung.",
+  "Itu cuma dua tahun setelah buku Darwin terbit, dan ilmuwan bernama Thomas Huxley langsung bilang: burung itu keturunan dinosaurus.",
+  "Tapi waktu itu masih tebakan.",
+  "Bukti telaknya baru muncul tahun 1996.",
+  "Di Tiongkok, ditemuin Sinosauropteryx, dinosaurus pelari kecil yang badannya diselimuti bulu halus.",
+  "Sejak itu fosil dinosaurus berbulu nemu terus.",
+  "Dinosaurus yang kita bayangin bersisik semua?",
+  "Ternyata banyak yang berbulu.",
+  "Tapi ada satu temuan lagi yang bikin gue merinding.",
+  "Tahun 2007, peneliti Mary Schweitzer berhasil ngambil protein dari tulang T-Rex umur 68 juta tahun.",
+  "Pas dibandingin sama hewan modern, yang paling mirip?",
+  "Ayam.",
+  "Serius, ayam.",
+  "Sekarang pertanyaannya: kenapa cuma burung yang selamat?",
+  "Burung kecil, bisa terbang jauh nyari makan, dan yang paling penting, paruhnya tanpa gigi.",
+  "Para peneliti menduga itu bikin mereka bisa makan biji-bijian yang masih ada pas dunia gelap dan tumbuhan mati.",
+  "Dinosaurus lain butuh daging dan daun, dan itu habis.",
+  "Jadi, benarkah dinosaurus musnah sepenuhnya?",
+  "Engga.",
+  "Yang punah cuma yang non-burung.",
+  "Sisanya ada lebih dari 10 ribu spesies, dan lagi terbang di atas kepala lu.",
+  "Menurut lu, burung apa yang paling serem segede T-Rex?",
+  "Komen di bawah.",
 ].join(" ");
 
 export const SCRIPT_WORDS = NARRATION.split(/\s+/).filter((w) => w.length > 0);
 
 export type IconName =
-  | "egg"
-  | "crack"
-  | "drumstick"
+  | "teeth"
+  | "window"
   | "meteor"
   | "impact"
+  | "book"
+  | "strata"
+  | "element"
+  | "silhouettes"
+  | "crater"
+  | "map"
   | "bird"
-  | "teeth"
   | "feather"
-  | "foot"
-  | "cassowary"
-  | "ostrich"
-  | "wishbone"
-  | "dna"
-  | "window"
+  | "egg"
+  | "runner"
+  | "bone"
+  | "chicken"
+  | "seed"
   | "flock";
 
 export type SceneDef = {
-  /** Words of NARRATION that open this scene. */
+  /** Words of NARRATION that open this shot. */
   cue: string;
   icon: IconName;
   kicker: string;
@@ -72,30 +94,54 @@ export type Timeline = {
   hasAudio: boolean;
 };
 
-// 20 beats, one per story turn. Cues are matched against our own narration,
-// never against the transcript, so a bad transcription only shifts the pacing
-// slightly instead of desyncing a scene onto the wrong sentence.
+// 44 shots, roughly one every 2-3 seconds. Cues are matched against our own
+// narration, never against the transcript, so a bad transcription only shifts
+// the pacing slightly instead of dropping a shot onto the wrong sentence.
 const SCENES: SceneDef[] = [
-  { cue: "Dinosaurus itu belum", icon: "crack", kicker: "66 JUTA TAHUN", stick: true },
-  { cue: "Kamu tahu nggak", icon: "egg", kicker: "YAKIN?" },
-  { cue: "Mereka masih hidup", icon: "drumstick", kicker: "TADI PAGI" },
-  { cue: "66 juta", icon: "meteor", kicker: "66 JUTA TAHUN LALU" },
-  { cue: "memusnahkan", icon: "impact", kicker: "75% KEHIDUPAN MUSNAH" },
-  { cue: "satu kelompok", icon: "crack", kicker: "SATU KELOMPOK SELAMAT", stick: true },
-  { cue: "Jawabannya", icon: "bird", kicker: "JAWABANNYA" },
-  { cue: "Secara ilmiah", icon: "teeth", kicker: "TEROPODA" },
-  { cue: "10.000", icon: "flock", kicker: "10.000 SPESIES" },
-  { cue: "Buktinya", icon: "teeth", kicker: "BUKTINYA?" },
-  { cue: "Pertama", icon: "wishbone", kicker: "BUKTI 1 · TULANG GARPU" },
-  { cue: "Kedua", icon: "feather", kicker: "BUKTI 2 · BULU" },
-  { cue: "Ketiga", icon: "foot", kicker: "BUKTI 3 · KAKI" },
-  { cue: "Mau yang paling", icon: "cassowary", kicker: "PALING MIRIP" },
-  { cue: "Tingginya", icon: "cassowary", kicker: "1,8 METER" },
-  { cue: "burung unta", icon: "ostrich", kicker: "70 KM/JAM" },
-  { cue: "protein", icon: "dna", kicker: "PROTEIN T-REX" },
-  { cue: "kerabat hidup", icon: "bird", kicker: "KERABAT TERDEKAT" },
-  { cue: "lain kali", icon: "window", kicker: "INGAT", stick: true },
-  { cue: "Follow", icon: "bird", kicker: "KOMEN DI BAWAH", stick: true },
+  { cue: "Gue kasih tau", icon: "teeth", kicker: "DINOSAURUS BELUM MUSNAH", stick: true },
+  { cue: "nangkring", icon: "window", kicker: "DI DEPAN RUMAH LU" },
+  { cue: "hari paling sial", icon: "meteor", kicker: "HARI PALING SIAL DI BUMI" },
+  { cue: "asteroid segede", icon: "impact", kicker: "ASTEROID SEGEDE GUNUNG" },
+  { cue: "baru ngeh", icon: "book", kicker: "BARU KETAHUAN 1980" },
+  { cue: "Dua orang", icon: "strata", kicker: "ALVAREZ, BAPAK & ANAK" },
+  { cue: "iridium", icon: "element", kicker: "IRIDIUM" },
+  { cue: "ga ada yang percaya", icon: "silhouettes", kicker: "GA ADA YANG PERCAYA" },
+  { cue: "kawahnya ga ketemu", icon: "crater", kicker: "KAWAHNYA GA KETEMU" },
+  { cue: "plot", icon: "map", kicker: "PLOT TWIST" },
+  { cue: "Perusahaan minyak", icon: "map", kicker: "SURVEI MINYAK, 70-AN" },
+  { cue: "Yucatán", icon: "map", kicker: "YUCATÁN, MEKSIKO" },
+  { cue: "Chicxulub", icon: "crater", kicker: "KAWAH CHICXULUB" },
+  { cue: "180 kilometer", icon: "crater", kicker: "180 KILOMETER" },
+  { cue: "tiga perempat", icon: "silhouettes", kicker: "3/4 SPESIES HILANG" },
+  { cue: "perhatiin kata-kata", icon: "teeth", kicker: "PERHATIIN" },
+  { cue: "NON-burung", icon: "teeth", kicker: "YANG MUSNAH: NON-BURUNG" },
+  { cue: "siapa yang lolos", icon: "bird", kicker: "SIAPA YANG LOLOS?" },
+  { cue: "1861", icon: "feather", kicker: "PETUNJUK, 1861" },
+  { cue: "Di Jerman", icon: "feather", kicker: "ARCHAEOPTERYX" },
+  { cue: "Setengah reptil", icon: "feather", kicker: "SETENGAH REPTIL, SETENGAH BURUNG" },
+  { cue: "buku Darwin", icon: "book", kicker: "DUA TAHUN SETELAH DARWIN" },
+  { cue: "Huxley", icon: "book", kicker: "THOMAS HUXLEY" },
+  { cue: "masih tebakan", icon: "egg", kicker: "BARU SEBATAS TEBAKAN" },
+  { cue: "1996", icon: "feather", kicker: "1996" },
+  { cue: "Tiongkok", icon: "map", kicker: "TIONGKOK" },
+  { cue: "Sinosauropteryx", icon: "runner", kicker: "SINOSAUROPTERYX" },
+  { cue: "berbulu nemu terus", icon: "feather", kicker: "FOSIL BERBULU TERUS NEMU" },
+  { cue: "bersisik semua", icon: "teeth", kicker: "BERSISIK SEMUA? SALAH" },
+  { cue: "merinding", icon: "teeth", kicker: "SATU TEMUAN LAGI" },
+  { cue: "2007", icon: "bone", kicker: "2007" },
+  { cue: "Mary Schweitzer", icon: "bone", kicker: "MARY SCHWEITZER" },
+  { cue: "68 juta", icon: "bone", kicker: "TULANG T-REX, 68 JUTA TAHUN" },
+  { cue: "paling mirip", icon: "chicken", kicker: "PALING MIRIP?" },
+  { cue: "Serius", icon: "chicken", kicker: "AYAM." },
+  { cue: "kenapa cuma burung", icon: "bird", kicker: "KENAPA CUMA BURUNG?" },
+  { cue: "paruhnya tanpa gigi", icon: "chicken", kicker: "PARUH TANPA GIGI" },
+  { cue: "biji-bijian", icon: "seed", kicker: "BIJI-BIJIAN" },
+  { cue: "daging dan daun", icon: "teeth", kicker: "DAGING & DAUN HABIS" },
+  { cue: "benarkah", icon: "egg", kicker: "JADI, BENARKAH?" },
+  { cue: "Engga", icon: "egg", kicker: "ENGGA." },
+  { cue: "Sisanya", icon: "flock", kicker: "10.000+ SPESIES MASIH HIDUP" },
+  { cue: "Menurut lu", icon: "window", kicker: "BURUNG APA YANG PALING SEREM?" },
+  { cue: "Komen di bawah", icon: "bird", kicker: "KOMEN DI BAWAH", stick: true },
 ];
 
 const CAPTION_WORDS = 2;
@@ -120,11 +166,12 @@ function findCue(cue: string, from: number): number {
 }
 
 // Map every word of the script onto the transcript by position, so the film
-// keeps its shape even when whisper hears 3 fewer or 5 more words than spoken.
+// keeps its shape even when whisper hears a few words more or fewer than were
+// spoken.
 function alignWords(spoken: SpokenWord[]): { starts: number[]; ends: number[] } {
   const n = SCRIPT_WORDS.length;
   if (spoken.length === 0) {
-    const total = 110;
+    const total = 100;
     const step = total / n;
     return {
       starts: SCRIPT_WORDS.map((_, i) => i * step),

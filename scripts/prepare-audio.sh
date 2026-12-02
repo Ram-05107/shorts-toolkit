@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch the voice-over, normalise it to mp3, and write src/timings.json.
+# Fetch the voice-over, build the transition whoosh, and write src/timings.json.
 #
 #   bash scripts/prepare-audio.sh [drive-file-id] [public/voiceover.mp3]
 #
@@ -9,8 +9,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-FILE_ID="${1:-156t16nRJ8-rPaXLY6tK4CkMs4EnFxCE4}"
+FILE_ID="${1:-1Jdoi6dxv6XSH1239q5usadSP6h27vJ8w}"
 OUT="${2:-$ROOT/public/voiceover.mp3}"
+WHOOSH="$ROOT/public/whoosh.wav"
 TIMINGS="$ROOT/src/timings.json"
 
 for bin in curl ffmpeg ffprobe; do
@@ -40,6 +41,17 @@ rm -f "$RAW"
 
 DURATION="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT")"
 echo "==> voice-over is ${DURATION}s"
+
+# Filtered noise with a fast in and a slow out reads as a whoosh on a cut. If
+# this build of ffmpeg has no lavfi noise source, fall back to silence so the
+# render still works instead of dying on a missing asset.
+echo "==> building the transition whoosh"
+ffmpeg -y -loglevel error -f lavfi -i "anoisesrc=d=0.5:c=pink:r=44100:a=0.7" \
+  -af "highpass=f=520,lowpass=f=6800,afade=t=in:st=0:d=0.09,afade=t=out:st=0.14:d=0.36" \
+  "$WHOOSH" || {
+    echo "    whoosh synthesis failed, using silence"
+    ffmpeg -y -loglevel error -f lavfi -i "anullsrc=r=44100:cl=stereo" -t 0.5 "$WHOOSH"
+  }
 
 PY="$(command -v python3 || command -v python)"
 if ! "$PY" -c "import faster_whisper" >/dev/null 2>&1; then
