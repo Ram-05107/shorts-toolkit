@@ -51,6 +51,13 @@ jobs:
             libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 \
             libcups2 libatspi2.0-0 || true
 
+      # Keeps the whisper model between runs: ~470 MB, otherwise fetched every time.
+      - name: Cache the whisper model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-whisper-small-v1
+
       # Downloads the voice-over from Drive, normalises it to
       # public/voiceover.mp3, and writes the word timings the film reads.
       - name: Voice-over and word timings

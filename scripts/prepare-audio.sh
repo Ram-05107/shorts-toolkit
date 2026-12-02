@@ -50,7 +50,7 @@ if ! "$PY" -c "import faster_whisper" >/dev/null 2>&1; then
   fi
   echo "==> installing faster-whisper"
   "$VENV/bin/pip" install --quiet --upgrade pip >/dev/null
-  "$VENV/bin/pip" install --quiet faster-whisper
+  "$VENV/bin/pip" install --quiet faster-whisper numpy
   PY="$VENV/bin/python"
 fi
 
