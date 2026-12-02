@@ -120,29 +120,39 @@ Karena itu:
 
 ## Render di GitHub
 
-Komposisi Remotion utama ada di `src/` (`src/Root.tsx` mendaftarkan satu
-komposisi bernama `Short`: 1080x1920, 30 fps, 10 detik). Isinya sengaja
-placeholder — tujuannya membuktikan jalur install → render → artifact jalan
-sebelum skill yang sebenarnya dipakai.
+Komposisi utamanya `DinoShort` di `src/`: 1080x1920, 30 fps, durasi mengikuti
+voice-over.
+
+Cara kerjanya:
+
+1. `scripts/prepare-audio.sh` mengunduh voice-over dari Google Drive,
+   menormalkannya ke `public/voiceover.mp3`, lalu mentranskripsinya dengan
+   faster-whisper (word timestamps, bahasa Indonesia) ke `src/timings.json`.
+2. `src/script.ts` menyelaraskan naskah yang ditulis tangan dengan kata-kata
+   hasil transkrip, jadi caption dan perpindahan scene mengikuti ucapan yang
+   sebenarnya. Kalau transkrip kosong, naskah dibagi rata sebagai cadangan.
+3. Remotion merender, hasilnya jadi artifact.
+
+Caption maksimal 2 kata per baris, sesuai permintaan.
 
 Alurnya:
 
-1. Push ke GitHub → workflow **render** jalan otomatis setiap kali `src/`
-   berubah.
-2. Tab **Actions** → pilih run terbaru → unduh artifact `video-Short`.
-3. Ulang manual kapan saja: Actions → **render** → **Run workflow**, isi
-   `composition` dan `scale` (`0.5` untuk tes cepat setengah resolusi).
+1. Push ke GitHub → workflow **render** jalan otomatis setiap kali `src/` atau
+   `scripts/` berubah.
+2. Tab **Actions** → run terbaru → unduh artifact `video-DinoShort`.
+3. Ulang manual: Actions → **render** → **Run workflow**, isi `composition` dan
+   `scale` (`0.5` untuk tes cepat setengah resolusi).
 
-Kalau mau ganti isi video, edit `src/Root.tsx` (teks lewat `defaultProps`) atau
-`src/Short.tsx` (scenenya). Push, dan MP4 barunya muncul sebagai artifact.
+Mengganti naskah: edit `NARRATION` dan `SCENES` di `src/script.ts`. Cue tiap
+scene dicocokkan ke naskah itu sendiri, bukan ke transkrip, jadi salah dengar
+whisper cuma menggeser pacing sedikit, bukan memindahkan scene ke kalimat lain.
 
-Render lokal, kalau suatu saat ada laptop:
+Render lokal:
 
 ```bash
 npm install
+bash scripts/prepare-audio.sh
 npm run render      # hasilnya di out/short.mp4
 npm run studio      # pratinjau interaktif di browser
 ```
 
-Workflow yang sama dipakai skill 3D kalau nanti render-nya berat: GitHub
-runners standar sudah punya FFmpeg dan Chrome, jadi tidak perlu mesin sendiri.

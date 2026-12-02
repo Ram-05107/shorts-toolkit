@@ -1,5 +1,9 @@
 node_modules/
 .venv/
+.venv-audio/
 out/
 .tmp/
 *.log
+
+# Fetched at render time from Drive; the voice is not committed.
+public/voiceover.mp3

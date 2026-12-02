@@ -1,15 +1,15 @@
 name: render
 
-# Renders a Remotion composition on GitHub's machines and keeps the MP4 as an
-# artifact. Runs on its own whenever src/ changes, and on demand from the
-# Actions tab with a different composition or scale.
+# Renders the shorts composition on GitHub's machines and keeps the MP4 as an
+# artifact. Runs on its own whenever src/ or scripts/ changes, and on demand
+# from the Actions tab.
 
 on:
   workflow_dispatch:
     inputs:
       composition:
         description: Remotion composition id
-        default: Short
+        default: DinoShort
         required: true
       scale:
         description: Render scale (1 = 1080x1920, 0.5 = quick test)
@@ -18,22 +18,27 @@ on:
   push:
     paths:
       - "src/**"
+      - "scripts/**"
       - ".github/workflows/render.yml"
 
 env:
-  COMPOSITION: ${{ inputs.composition || 'Short' }}
+  COMPOSITION: ${{ inputs.composition || 'DinoShort' }}
   SCALE: ${{ inputs.scale || '1' }}
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
       - name: Install the JS toolchain
         run: bash install.sh --node
@@ -45,6 +50,11 @@ jobs:
             libgbm1 libxkbcommon0 libxrandr2 libxfixes3 libxcomposite1 \
             libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 \
             libcups2 libatspi2.0-0 || true
+
+      # Downloads the voice-over from Drive, normalises it to
+      # public/voiceover.mp3, and writes the word timings the film reads.
+      - name: Voice-over and word timings
+        run: bash scripts/prepare-audio.sh
 
       - name: Render
         run: |
