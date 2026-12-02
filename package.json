@@ -1,0 +1,23 @@
+{
+  "name": "shorts-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runtime for the shorts skills: GSAP, three.js, Remotion and HyperFrames in one place.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Short out/short.mp4",
+    "hf:preview": "hyperframes preview",
+    "hf:render": "hyperframes render"
+  },
+  "dependencies": {
+    "@react-three/fiber": "latest",
+    "@remotion/cli": "latest",
+    "@remotion/three": "latest",
+    "gsap": "latest",
+    "hyperframes": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "remotion": "latest",
+    "three": "latest"
+  }
+}

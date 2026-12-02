@@ -1,0 +1,61 @@
+name: verify-install
+
+# Nothing here runs on the phone, so this job is the proof that install.sh
+# really works: it runs the skills + python + node steps on a clean Linux
+# machine, asserts every skill folder landed, and keeps the result as an
+# artifact you can download and drop into ~/.claude/skills.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    env:
+      SKILLS_DIR: ${{ github.workspace }}/out/skills
+      TOOLS_DIR: ${{ github.workspace }}/out/tools
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the installer (skills + python + node)
+        continue-on-error: true
+        run: bash install.sh --skills --python --node
+
+      - name: Assert every skill landed
+        run: |
+          for s in cartoon-3d-short captions minecraft-shorts minecraft-story \
+                   claude-animated-shorts claude-3d-animated-shorts \
+                   directing-stickman-videos; do
+            test -d "$SKILLS_DIR/$s" || { echo "missing skill: $s"; exit 1; }
+          done
+          echo "installed skills:"
+          ls -1 "$SKILLS_DIR"
+
+      - name: Assert the python venv answers
+        run: |
+          test -x "$TOOLS_DIR/.venv/bin/python"
+          "$TOOLS_DIR/.venv/bin/python" -c "import faster_whisper, moviepy; print('python tools ok')"
+
+      - name: Assert the JS packages are there
+        run: |
+          test -d node_modules/gsap
+          test -d node_modules/three
+          test -d node_modules/remotion
+          test -d node_modules/hyperframes
+          echo "js packages ok"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installed-skills
+          path: out/skills
+          if-no-files-found: error
