@@ -1,12 +1,9 @@
 import rawTimings from "./timings.json";
+import { buildTimeline } from "./timeline";
+import type { FilmTimeline, Shot, Timings } from "./timeline";
 
-export const FPS = 30;
-export const WIDTH = 1080;
-export const HEIGHT = 1920;
-
-/** Word-level timings written by scripts/transcribe.py. */
-export type SpokenWord = { text: string; start: number; end: number };
-type Timings = { duration: number; words: SpokenWord[] };
+export { FPS, HEIGHT, WIDTH } from "./timeline";
+export type { Caption, SpokenWord } from "./timeline";
 
 const TIMINGS = rawTimings as unknown as Timings;
 
@@ -85,14 +82,8 @@ export type SceneDef = {
   stick?: boolean;
 };
 
-export type Scene = SceneDef & { startFrame: number; endFrame: number };
-export type Caption = { text: string; startFrame: number; endFrame: number };
-export type Timeline = {
-  durationInFrames: number;
-  scenes: Scene[];
-  captions: Caption[];
-  hasAudio: boolean;
-};
+export type Scene = Shot<SceneDef>;
+export type Timeline = FilmTimeline<SceneDef>;
 
 // 44 shots, roughly one every 2-3 seconds. Cues are matched against our own
 // narration, never against the transcript, so a bad transcription only shifts
@@ -144,97 +135,4 @@ const SCENES: SceneDef[] = [
   { cue: "Komen di bawah", icon: "bird", kicker: "KOMEN DI BAWAH", stick: true },
 ];
 
-const CAPTION_WORDS = 2;
-
-const norm = (word: string) => word.toLowerCase().replace(/[^a-z0-9]/g, "");
-const NORM_WORDS = SCRIPT_WORDS.map(norm);
-
-function findCue(cue: string, from: number): number {
-  const parts = cue.trim().split(/\s+/).map(norm).filter(Boolean);
-  if (parts.length === 0) return -1;
-  for (let i = from; i <= NORM_WORDS.length - parts.length; i++) {
-    let hit = true;
-    for (let j = 0; j < parts.length; j++) {
-      if (NORM_WORDS[i + j] !== parts[j]) {
-        hit = false;
-        break;
-      }
-    }
-    if (hit) return i;
-  }
-  return -1;
-}
-
-// Map every word of the script onto the transcript by position, so the film
-// keeps its shape even when whisper hears a few words more or fewer than were
-// spoken.
-function alignWords(spoken: SpokenWord[]): { starts: number[]; ends: number[] } {
-  const n = SCRIPT_WORDS.length;
-  if (spoken.length === 0) {
-    const total = 100;
-    const step = total / n;
-    return {
-      starts: SCRIPT_WORDS.map((_, i) => i * step),
-      ends: SCRIPT_WORDS.map((_, i) => (i + 1) * step),
-    };
-  }
-  const m = spoken.length;
-  const at = (i: number) => spoken[Math.min(m - 1, Math.floor((i * m) / n))];
-  return {
-    starts: SCRIPT_WORDS.map((_, i) => at(i).start),
-    ends: SCRIPT_WORDS.map((_, i) => at(i).end),
-  };
-}
-
-function build(): Timeline {
-  const { starts, ends } = alignWords(TIMINGS.words);
-  const hasAudio = TIMINGS.words.length > 0;
-
-  const spokenEnd = hasAudio ? TIMINGS.words[TIMINGS.words.length - 1].end : 0;
-  const lastEnd = Math.max(spokenEnd, ends[ends.length - 1], TIMINGS.duration || 0);
-  const durationInFrames = Math.max(FPS * 8, Math.ceil((lastEnd + 1.2) * FPS));
-
-  const cueAt: number[] = [];
-  let cursor = 0;
-  SCENES.forEach((def, i) => {
-    let hit = findCue(def.cue, cursor);
-    if (hit < 0) {
-      hit = Math.min(
-        SCRIPT_WORDS.length - 1,
-        Math.max(cursor, Math.round((i * SCRIPT_WORDS.length) / SCENES.length)),
-      );
-    }
-    cueAt.push(hit);
-    cursor = hit + 1;
-  });
-
-  const sceneStarts = cueAt.map((wordIndex, i) =>
-    i === 0 ? 0 : Math.round(starts[wordIndex] * FPS),
-  );
-
-  const scenes: Scene[] = SCENES.map((def, i) => {
-    const startFrame = Math.min(sceneStarts[i], Math.max(0, durationInFrames - 20));
-    const next = i + 1 < SCENES.length ? sceneStarts[i + 1] : durationInFrames;
-    return {
-      ...def,
-      startFrame,
-      endFrame: Math.max(startFrame + 1, Math.min(next, durationInFrames)),
-    };
-  });
-
-  const captions: Caption[] = [];
-  for (let i = 0; i < SCRIPT_WORDS.length; i += CAPTION_WORDS) {
-    const last = Math.min(SCRIPT_WORDS.length - 1, i + CAPTION_WORDS - 1);
-    const startFrame = Math.round(starts[i] * FPS);
-    const endFrame = Math.max(startFrame + 6, Math.round(ends[last] * FPS));
-    captions.push({
-      text: SCRIPT_WORDS.slice(i, last + 1).join(" "),
-      startFrame,
-      endFrame,
-    });
-  }
-
-  return { durationInFrames, scenes, captions, hasAudio };
-}
-
-export const TIMELINE = build();
+export const TIMELINE: Timeline = buildTimeline(SCRIPT_WORDS, SCENES, TIMINGS);

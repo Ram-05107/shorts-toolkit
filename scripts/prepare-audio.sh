@@ -9,7 +9,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-FILE_ID="${1:-1Jdoi6dxv6XSH1239q5usadSP6h27vJ8w}"
+FILE_ID="${1:-1zLqsOXVGCyc43c_gGbPJje5ler9RbfX8}"
 OUT="${2:-$ROOT/public/voiceover.mp3}"
 WHOOSH="$ROOT/public/whoosh.wav"
 TIMINGS="$ROOT/src/timings.json"
@@ -51,6 +51,20 @@ ffmpeg -y -loglevel error -f lavfi -i "anoisesrc=d=0.5:c=pink:r=44100:a=0.7" \
   "$WHOOSH" || {
     echo "    whoosh synthesis failed, using silence"
     ffmpeg -y -loglevel error -f lavfi -i "anullsrc=r=44100:cl=stereo" -t 0.5 "$WHOOSH"
+  }
+
+# Short tones for the notification ting and the pop on each loop box. Same
+# fallback as the whoosh: silence rather than a missing asset.
+echo "==> building the ting and the pop"
+ffmpeg -y -loglevel error -f lavfi -i "sine=frequency=1760:duration=0.6" \
+  -af "afade=t=out:st=0.05:d=0.55,volume=0.5" "$ROOT/public/ting.wav" || {
+    echo "    ting synthesis failed, using silence"
+    ffmpeg -y -loglevel error -f lavfi -i "anullsrc=r=44100:cl=mono" -t 0.6 "$ROOT/public/ting.wav"
+  }
+ffmpeg -y -loglevel error -f lavfi -i "sine=frequency=520:duration=0.12" \
+  -af "afade=t=out:st=0.02:d=0.1,volume=0.6" "$ROOT/public/pop.wav" || {
+    echo "    pop synthesis failed, using silence"
+    ffmpeg -y -loglevel error -f lavfi -i "anullsrc=r=44100:cl=mono" -t 0.12 "$ROOT/public/pop.wav"
   }
 
 PY="$(command -v python3 || command -v python)"

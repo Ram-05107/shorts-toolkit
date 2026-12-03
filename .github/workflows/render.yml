@@ -9,7 +9,7 @@ on:
     inputs:
       composition:
         description: Remotion composition id
-        default: DinoShort
+        default: HabitShort
         required: true
       scale:
         description: Render scale (1 = 1080x1920, 0.5 = quick test)
@@ -22,7 +22,7 @@ on:
       - ".github/workflows/render.yml"
 
 env:
-  COMPOSITION: ${{ inputs.composition || 'DinoShort' }}
+  COMPOSITION: ${{ inputs.composition || 'HabitShort' }}
   SCALE: ${{ inputs.scale || '1' }}
 
 jobs:

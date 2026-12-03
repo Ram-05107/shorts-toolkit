@@ -10,7 +10,7 @@ export const FONT = "Helvetica, Arial, sans-serif";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 /** A stroked path that draws itself on as `p` goes 0 -> 1. */
-const Stroke: React.FC<{
+export const Stroke: React.FC<{
   d: string;
   p: number;
   delay?: number;
@@ -34,7 +34,7 @@ const Stroke: React.FC<{
 };
 
 /** Filled art fades in instead of drawing itself. */
-const Fill: React.FC<{ p: number; delay?: number; children: React.ReactNode }> = ({
+export const Fill: React.FC<{ p: number; delay?: number; children: React.ReactNode }> = ({
   p,
   delay = 0,
   children,

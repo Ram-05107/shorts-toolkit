@@ -14,7 +14,7 @@ import type { Caption, Scene } from "./script";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-const Backdrop: React.FC = () => (
+export const Backdrop: React.FC = () => (
   <>
     <AbsoluteFill
       style={{
@@ -83,7 +83,7 @@ const SceneView: React.FC<{ scene: Scene }> = ({ scene }) => {
   );
 };
 
-const CaptionView: React.FC<{ caption: Caption }> = ({ caption }) => {
+export const CaptionView: React.FC<{ caption: Caption }> = ({ caption }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
 

@@ -120,8 +120,8 @@ Karena itu:
 
 ## Render di GitHub
 
-Komposisi utamanya `DinoShort` di `src/`: 1080x1920, 30 fps, durasi mengikuti
-voice-over.
+Komposisi utamanya `HabitShort` di `src/` (`DinoShort` tetap ada sebagai
+komposisi kedua): 1080x1920, 30 fps, durasi mengikuti voice-over.
 
 Cara kerjanya:
 

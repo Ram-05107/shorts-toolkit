@@ -5,7 +5,7 @@
   "description": "Runtime for the shorts skills: GSAP, three.js, Remotion and HyperFrames in one place.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts DinoShort out/short.mp4",
+    "render": "remotion render src/index.ts HabitShort out/short.mp4",
     "hf:preview": "hyperframes preview",
     "hf:render": "hyperframes render"
   },
