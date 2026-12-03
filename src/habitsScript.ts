@@ -131,6 +131,25 @@ export const TIMELINE: HabitTimeline = buildTimeline(SCRIPT_WORDS, SHOTS, TIMING
 
 export type SoundEvent = { startFrame: number; file: string; volume: number };
 
+// Where the lo-fi bed steps aside and where it comes back: it drops out for a
+// second as the tease lands, lifts through the "why this matters now" montage,
+// and lets go under the sign-off. The frames are read off the timeline, so
+// re-timing the voice-over moves the music with it.
+const firstInGroup = (group: number): number =>
+  TIMELINE.scenes.find((scene) => scene.group === group)?.startFrame ?? 0;
+
+export type MusicCues = {
+  duckStart: number;
+  swellStart: number;
+  settleStart: number;
+};
+
+export const MUSIC_CUES: MusicCues = {
+  duckStart: firstInGroup(2),
+  swellStart: firstInGroup(7),
+  settleStart: firstInGroup(8),
+};
+
 const SFX_FILE: Record<SfxName, string> = {
   whoosh: "whoosh.wav",
   pop: "pop.wav",

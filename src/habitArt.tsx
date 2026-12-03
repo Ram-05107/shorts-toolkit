@@ -22,10 +22,25 @@ const LOOP_BOXES = [
   { x: 40, y: 240, label: "HADIAH" },
 ];
 
+// The connectors between the four boxes, chevrons included so the loop's
+// direction reads: PEMICU -> KEINGINAN -> TINDAKAN -> HADIAH -> PEMICU turns
+// clockwise, and the four laws run the same machine backwards.
+const CLOCKWISE =
+  "M186 120 L214 120 M204 112 L214 120 L204 128" +
+  " M290 166 L290 234 M282 224 L290 234 L298 224" +
+  " M214 280 L186 280 M196 272 L186 280 L196 288" +
+  " M110 236 L110 164 M102 174 L110 164 L118 174";
+
+const ANTICLOCKWISE =
+  "M214 120 L186 120 M196 112 L186 120 L196 128" +
+  " M290 234 L290 166 M282 176 L290 166 L298 176" +
+  " M186 280 L214 280 M204 272 L214 280 L204 288" +
+  " M110 164 L110 236 M102 226 L110 236 L118 226";
+
 /** The four-box habit loop, with its first `lit` stages filled in. */
-const loop = (lit: number): Draw => (p) => (
+const loop = (lit: number, arrows = CLOCKWISE, arrowColor = INK): Draw => (p) => (
   <>
-    <Stroke d="M186 120 L214 120 M290 166 L290 234 M214 280 L186 280 M110 236 L110 164" p={p} delay={0.6} w={8} />
+    <Stroke d={arrows} p={p} delay={0.6} w={8} color={arrowColor} />
     {LOOP_BOXES.map((box, i) => {
       const on = i < lit;
       return (
@@ -58,14 +73,28 @@ export const HABIT_ART: Record<ArtName, Draw> = {
     </>
   ),
 
+  // The feed being scrolled: headlines that never resolve into words, so no
+  // real article is reproduced on screen.
   feed: (p) => (
     <>
+      <defs>
+        <filter id="habit-news-blur" x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="3.4" />
+        </filter>
+      </defs>
       <Stroke d="M138 40 H262 Q290 40 290 68 V332 Q290 360 262 360 H138 Q110 360 110 332 V68 Q110 40 138 40 Z" p={p} w={10} />
-      {[0, 1, 2, 3].map((k) => (
-        <Fill key={k} p={p} delay={0.3}>
-          <rect x={136} y={100 + k * 62 - p * 40} width={128} height={30} rx={10} fill={INK} opacity={0.35} />
-        </Fill>
-      ))}
+      <g filter="url(#habit-news-blur)">
+        {[0, 1, 2].map((k) => {
+          const y = 82 + k * 96 - p * 48;
+          return (
+            <Fill key={k} p={p} delay={0.28 + k * 0.08}>
+              <rect x={128} y={y} width={144} height={34} rx={8} fill={INK} opacity={0.34} />
+              <rect x={128} y={y + 44} width={144} height={14} rx={6} fill={INK} opacity={0.2} />
+              <rect x={128} y={y + 64} width={96} height={12} rx={5} fill={ACCENT} opacity={0.24} />
+            </Fill>
+          );
+        })}
+      </g>
     </>
   ),
 
@@ -150,12 +179,8 @@ export const HABIT_ART: Record<ArtName, Draw> = {
     </>
   ),
 
-  reverse: (p) => (
-    <>
-      <Stroke d="M200 50 A150 150 0 1 0 350 200" p={p} w={12} />
-      <Stroke d="M350 200 L326 226 M350 200 L374 226" p={p} delay={0.6} w={12} color={ACCENT} />
-    </>
-  ),
+  // The same loop, run the other way: the four laws turn the machine backwards.
+  reverse: loop(4, ANTICLOCKWISE, ACCENT),
 
   eyeoff: (p) => (
     <>
@@ -368,6 +393,7 @@ export const HABIT_ART: Record<ArtName, Draw> = {
     <>
       <Stroke d={BUBBLE} p={p} w={10} color={ACCENT} />
       <Dots p={p} color={ACCENT} />
+      <Stroke d="M200 344 V382 M174 358 L200 384 L226 358" p={p} delay={0.55} w={10} />
     </>
   ),
 };

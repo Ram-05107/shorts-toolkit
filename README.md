@@ -136,7 +136,10 @@ Cara kerjanya:
 Film-nya 44 shot, satu tiap 2-3 detik, dan setiap perpindahan shot dibarengi
 whoosh. Whoosh-nya tidak diunduh: `prepare-audio.sh` menyintesisnya dengan
 ffmpeg (`anoisesrc` + fade), jadi tidak ada aset pihak ketiga yang perlu
-dilisensikan. Caption maksimal 2 kata per baris.
+dilisensikan. Begitu juga ting, pop, dan musik latar lo-fi-nya: bed akor A dari
+sine dengan tremolo pelan plus hiss pita tipis, panjangnya mengikuti voice-over.
+Gain musiknya turun sejenak di bagian bisik-bisik dan naik di montase terakhir
+(`src/HabitShort.tsx`). Caption maksimal 2 kata per baris.
 
 Ganti voice-over: `bash scripts/prepare-audio.sh <drive-file-id>`.
 

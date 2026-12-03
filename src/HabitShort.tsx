@@ -6,11 +6,12 @@ import {
   Sequence,
   staticFile,
   useCurrentFrame,
+  useVideoConfig,
 } from "remotion";
 import { ACCENT, FONT, PAPER } from "./icons";
 import { Backdrop, CaptionView } from "./DinoShort";
 import { HabitIcon } from "./habitArt";
-import { SOUNDS, TIMELINE } from "./habitsScript";
+import { SOUNDS, TIMELINE, MUSIC_CUES } from "./habitsScript";
 import type { HabitShot } from "./habitsScript";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -64,12 +65,55 @@ const ShotView: React.FC<{ shot: HabitShot }> = ({ shot }) => {
   );
 };
 
+// The lo-fi bed, held well under the voice. It cuts out for a second as the
+// film leans in, lifts through the last montage, and settles under the sigh.
+// Remotion wants its keys strictly increasing and inside the film, so every
+// point is clamped and a point that would repeat or overtake is dropped.
+const BASE = 0.16;
+const SWELL = 0.2;
+const MUTE_FRAMES = 30; // the one second the music drops out for
+
+const gainPoints = (durationInFrames: number): { frames: number[]; values: number[] } => {
+  const { duckStart, swellStart, settleStart } = MUSIC_CUES;
+  const points: [number, number][] = [
+    [0, BASE],
+    [duckStart, BASE],
+    [duckStart + 6, 0],
+    [duckStart + MUTE_FRAMES, 0],
+    [duckStart + MUTE_FRAMES + 10, BASE],
+    [swellStart, BASE],
+    [Math.max(swellStart + 20, settleStart), SWELL],
+    [Math.max(settleStart + 1, durationInFrames - 36), SWELL],
+    [durationInFrames, 0],
+  ];
+
+  const frames: number[] = [];
+  const values: number[] = [];
+  for (const [frame, value] of points) {
+    const at = Math.max(0, Math.min(durationInFrames, Math.round(frame)));
+    if (frames.length > 0 && at <= frames[frames.length - 1]) continue;
+    frames.push(at);
+    values.push(value);
+  }
+  return { frames, values };
+};
+
+const MusicBed: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const { frames, values } = gainPoints(durationInFrames);
+
+  if (frames.length < 2) return null;
+  return <Audio src={staticFile("music.mp3")} volume={interpolate(frame, frames, values, clamp)} />;
+};
+
 export const HabitShort: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: PAPER }}>
       <Backdrop />
 
       {TIMELINE.hasAudio ? <Audio src={staticFile("voiceover.mp3")} /> : null}
+      {TIMELINE.hasAudio ? <MusicBed /> : null}
 
       {SOUNDS.map((sound, i) => (
         <Sequence key={`sfx-${i}`} from={sound.startFrame} durationInFrames={45}>
