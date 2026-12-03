@@ -158,24 +158,16 @@ export const HABIT_ART: Record<ArtName, Draw> = {
     </Fill>
   ),
 
+  // Four fingers up, drawn as the hand it is: the script has the speaker raise
+  // a hand to count the laws off.
   four: (p) => (
     <>
-      {[1, 2, 3, 4].map((n, i) => (
-        <Fill key={n} p={p} delay={i * 0.15}>
-          <circle cx={70 + i * 85} cy={200} r={38} fill={i === 3 ? ACCENT : INK} />
-          <text
-            x={70 + i * 85}
-            y={216}
-            textAnchor="middle"
-            fontFamily={FONT}
-            fontSize={44}
-            fontWeight={800}
-            fill={PAPER}
-          >
-            {n}
-          </text>
-        </Fill>
-      ))}
+      <Stroke d="M124 250 V318 Q124 348 154 348 H270 Q300 348 300 318 V250" p={p} w={12} />
+      <Stroke d="M150 254 V128" p={p} delay={0.2} w={26} />
+      <Stroke d="M198 254 V104" p={p} delay={0.3} w={26} />
+      <Stroke d="M246 254 V116" p={p} delay={0.4} w={26} />
+      <Stroke d="M294 254 V146" p={p} delay={0.5} w={26} />
+      <Stroke d="M124 292 Q86 278 78 240" p={p} delay={0.6} w={26} color={ACCENT} />
     </>
   ),
 
@@ -387,7 +379,18 @@ export const HABIT_ART: Record<ArtName, Draw> = {
     </>
   ),
 
-  answer: (p) => ICONS.book(p),
+  // The book itself, held: four fingertips over the bottom edge and the thumb
+  // up the spine, so it reads as a physical copy rather than an icon.
+  answer: (p) => (
+    <>
+      {ICONS.book(p)}
+      <Stroke d="M96 288 V236" p={p} delay={0.55} w={20} />
+      <Stroke d="M136 296 V244" p={p} delay={0.62} w={20} />
+      <Stroke d="M176 298 V250" p={p} delay={0.69} w={20} />
+      <Stroke d="M252 298 V262" p={p} delay={0.76} w={20} />
+      <Stroke d="M236 340 Q200 372 164 340" p={p} delay={0.83} w={20} color={ACCENT} />
+    </>
+  ),
 
   comment: (p) => (
     <>
